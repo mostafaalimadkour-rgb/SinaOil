@@ -21,7 +21,7 @@ var L='<div class="abp" data-abp="learn"><span class="pill">اعرف الزيت<
 +'<li><b>دوّر على تاريخ العصر أو الحصاد</b><span class="muted">الزيت أحلى وهو جديد، وتاريخ الصلاحية لوحده مش كفاية.</span></li>'
 +'<li><b>خلّي بالك من «نقي» و«مكرر»</b><span class="muted">الكلمتين دول معناهم إن الزيت مش بكر، وغالباً جودته أقل.</span></li>'
 +'<li><b>شمّه ودوقه</b><span class="muted">الأصلي ريحته عشبية وفيه لسعة خفيفة في الزور.</span></li>'
-+'<li><b>اطلب تحليل المعمل</b><span class="muted">هو الدليل الأكيد، أكتر من أي اختبار في البيت.</span></li></ol><a class="cta" href="/pages/know-your-oil">اعرف زيتك: إزاي تقرا التحليل</a>'
++'<li><b>اطلب تحليل المعمل</b><span class="muted">هو الدليل الأكيد، أكتر من أي اختبار في البيت.</span></li></ol><a class="cta" href="/pages/our-story#know-your-oil">اعرف زيتك: إزاي تقرا التحليل</a>'
 +'<h3 id="l-store">الحفظ</h3><div class="grid">'
 +'<div class="card"><b>بعيد عن الضوء والحرارة</b><span>والغطا مقفول كويس بعد كل استخدام.</span></div>'
 +'<div class="card"><b>العبوة الداكنة أو الصفيح أحسن</b><span>بيحموا الزيت من الضوء ويحافظوا على طعمه أطول.</span></div>'
@@ -38,7 +38,9 @@ var K='<div class="abp" data-abp="batch"><span class="pill">اعرف زيتك</s
 +'</tbody></table></div><div class="verdict">✓ في المثال ده كل الأرقام مطابقة لدرجة «بكر ممتاز»</div></div>'
 +'<div class="note">نتايج تحليل التشغيلات الحقيقية هتتنشر هنا أول ما تطلع من المعمل. ولو عايز نتيجة تشغيلة معينة دلوقتي، ابعتلنا رقمها اللي على العبوة.</div><a class="cta" href="/pages/know-olive-oil">اعرف الفرق بين درجات الزيت</a></div>';
 var MAP={'/pages/know-olive-oil':['learn',L],'/pages/know-your-oil':['batch',K]};
-function ensure(){var m=MAP[location.pathname];if(!m)return;var ed=document.querySelector('.page_content .ql-editor');if(!ed||ed.querySelector('[data-abp="'+m[0]+'"]'))return;ed.innerHTML=m[1]}
+function ensure(){var ed=document.querySelector('.page_content .ql-editor');if(!ed)return;
+ if(location.pathname==='/pages/our-story'){if(!ed.querySelector('[data-abp="batch"]')){ed.insertAdjacentHTML('beforeend','<div id="know-your-oil" style="margin-top:48px;padding-top:32px;border-top:2px solid #E4D8BF"></div>');document.getElementById('know-your-oil').innerHTML=K;if(location.hash==='#know-your-oil')setTimeout(function(){var e=document.getElementById('know-your-oil');e&&e.scrollIntoView({behavior:'smooth'})},200)}return}
+ var m=MAP[location.pathname];if(!m||ed.querySelector('[data-abp="'+m[0]+'"]'))return;ed.innerHTML=m[1]}
 var t;function sched(){clearTimeout(t);t=setTimeout(ensure,100)}
 function start(){ensure();new MutationObserver(sched).observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
@@ -48,7 +50,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
 var M='https://mostafaalimadkour-rgb.github.io/SinaOil/';
 var steps=[['من المزرعة على طول','زيتون مقطوف طازة بيوصل العصّارة نفس اليوم.'],['غسيل وفرز','بنشيل الورق والتراب وأي حبة مش سليمة.'],['طحن وعجن على البارد','من غير حرارة ولا إضافات، علشان الطعم والفايدة.'],['أول عصرة','زيت أخضر بيلمع، بيتحلل قبل ما يتعبّى.']];
-var PRESS='<section id="abu-press" dir="rtl"><div><span class="tag">خط الإنتاج</span><h2>من الشجرة للزجاجة</h2><p>ده خط العصر بتاعنا من جوه، من غير تجميل. الزيتون بيوصل من المزرعة، ويتغسل ويتفرز، ويتطحن ويتعجن على البارد، والزيت بينزل في خلال ساعات من القطف.</p><ol>'+steps.map(function(s,i){return '<li><i>'+(i+1)+'</i><div><b>'+s[0]+'</b><span>'+s[1]+'</span></div></li>'}).join('')+'</ol><div class="btns"><a class="b1" href="/collections/olive-oil">اطلب الزيت</a><a class="b2" href="/pages/know-your-oil">اعرف زيتك</a></div></div><div class="vid"><video src="'+M+'media/olive-press.mp4" poster="'+M+'media/olive-press.jpg" muted loop playsinline autoplay preload="metadata" aria-label="فيديو من خط عصر الزيتون في أبو علم"></video><span>من خط العصر بتاعنا</span></div></section>';
+var PRESS='<section id="abu-press" dir="rtl"><div><span class="tag">خط الإنتاج</span><h2>من الشجرة للزجاجة</h2><p>ده خط العصر بتاعنا من جوه، من غير تجميل. الزيتون بيوصل من المزرعة، ويتغسل ويتفرز، ويتطحن ويتعجن على البارد، والزيت بينزل في خلال ساعات من القطف.</p><ol>'+steps.map(function(s,i){return '<li><i>'+(i+1)+'</i><div><b>'+s[0]+'</b><span>'+s[1]+'</span></div></li>'}).join('')+'</ol><div class="btns"><a class="b1" href="/collections/olive-oil">اطلب الزيت</a><a class="b2" href="/pages/our-story#know-your-oil">اعرف زيتك</a></div></div><div class="vid"><video src="'+M+'media/olive-press.mp4" poster="'+M+'media/olive-press.jpg" muted loop playsinline autoplay preload="metadata" aria-label="فيديو من خط عصر الزيتون في أبو علم"></video><span>من خط العصر بتاعنا</span></div></section>';
 var G=[['images/oil-bottle-table.jpg','زجاجة البكر الممتاز 500 مل'],['images/oil-box-trio.jpg','علبة البكر الممتاز 250 مل'],['images/oil-bottle-ad.jpg','وسط اختيارات كتير… اختيارك واضح'],['images/label-500.jpg','الملصق والقيم الغذائية']];
 var GAL='<section id="abu-gallery" dir="rtl"><h2 class="abu-sec-title">زيت أبو علم عن قرب</h2><p class="abu-sec-sub">العبوات والملصق زي ما هتوصلك بالظبط</p><div class="gg">'+G.map(function(g){return '<figure><img src="'+M+g[0]+'" alt="'+g[1]+'" loading="lazy"><figcaption>'+g[1]+'</figcaption></figure>'}).join('')+'</div></section>';
 function ensure(){
